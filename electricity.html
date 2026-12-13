@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가전 전기요금 계산기 — 누진 3단계·세금 포함 | 서포터 라이프</title>
+<meta name="description" content="가습기·전기매트 소비전력으로 한 달 kWh와 청구액을 계산합니다. 주택용 저압 누진 3단계, 기후환경요금, 연료비조정요금, 부가세, 전력산업기반기금 반영.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://silverbinmeta.github.io/electricity.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="서포터 라이프 계산도구">
+<meta property="og:title" content="가전 전기요금 계산기 — 누진 3단계">
+<meta property="og:description" content="가습기·전기매트 소비전력으로 한 달 kWh와 청구액을 계산합니다. 주택용 저압 누진 3단계, 기후환경요금, 연료비조정요금, 부가세, 전력산업기반기금 반영.">
+<meta property="og:url" content="https://silverbinmeta.github.io/electricity.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#134e3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23134e3a'/%3E%3Cpath d='M20 44V20h5.5v9.5h13V20H44v24h-5.5v-9.5h-13V44z' fill='%23f5efe2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">서</span>
+      <span>생활 계산도구<small>SUPPORTER LIFE</small></span></a>
+    <nav aria-label="도구 목록"><ul>      <li><a href="index.html">도구 소개</a></li>
+      <li><a href="electricity.html" aria-current="page">전기요금 계산기</a></li>
+      <li><a href="salary.html">2027 4대보험</a></li>
+      <li><a href="travel-check.html">여행 수하물 체크</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">도구 01 · 전기요금</p>
+      <h1>가전 전기요금,<br><em>누진 3단계</em>까지 계산합니다</h1>
+      <p class="lead">가습기·전기매트·온수매트의 소비전력(W)과 하루 사용 시간을 넣으면 한 달 사용량(kWh)과 예상 청구액을 계산합니다. 주택용 저압 요금표(2023년 11월 9일 적용, 2026년 12월 현재 유지)와 기후환경요금 9원/kWh, 연료비조정요금, 부가가치세 10%, 전력산업기반기금 2.7%를 반영합니다.</p>
+      <ul class="meta-line"><li>요금표 기준일 2026.12.13</li><li>연료비조정요금 2026년 4분기 +5원/kWh</li><li>주택용 저압 전용</li></ul>
+    </div>
+
+    <section aria-labelledby="h-calc">
+      <h2 id="h-calc">계산하기</h2>
+      <div class="calc">
+        <form class="card" id="elec-form" novalidate>
+          <div class="field">
+            <span class="label">계산 방식</span>
+            <div class="inline">
+              <div>
+                <label for="mode-kwh">월 사용량으로 계산</label>
+                <select id="mode-kwh">
+                  <option value="kwh" selected>월 사용량(kWh) 입력</option>
+                  <option value="device">기기 소비전력으로 계산</option>
+                </select>
+              </div>
+              <div>
+                <label for="season">계절 구간</label>
+                <select id="season">
+                  <option value="normal" selected>일반 (1~6월·9~11월)</option>
+                  <option value="summer">여름 (7~8월)</option>
+                  <option value="winter">겨울 (12~2월)</option>
+                </select>
+              </div>
+            </div>
+            <span class="hint">여름은 누진 경계가 300·450kWh로 넓어지고, 겨울은 일반 구간에 1,000kWh 초과 슈퍼유저 단가가 붙습니다.</span>
+          </div>
+
+          <div id="block-kwh" class="field">
+            <label for="kwh">한 달 사용량 (kWh)</label>
+            <input id="kwh" type="number" inputmode="numeric" min="0" max="2000" step="1" value="350">
+            <span class="hint">고지서의 ‘사용량’ 칸에 적힌 숫자를 넣으면 됩니다.</span>
+          </div>
+
+          <div id="block-device" class="field" hidden>
+            <label for="watt">기기 소비전력 (W)</label>
+            <input id="watt" type="number" inputmode="numeric" min="0" max="5000" step="1" value="250">
+            <div class="chip-row" role="group" aria-label="기기 예시">
+              <button type="button" class="chip" data-watt="30">초음파 가습기 30W</button>
+              <button type="button" class="chip" data-watt="250">가열식 가습기 250W</button>
+              <button type="button" class="chip" data-watt="100">전기요 100W</button>
+              <button type="button" class="chip" data-watt="300">전기매트 300W</button>
+            </div>
+            <span class="hint">제품 표시 소비전력은 기기마다 다릅니다. 위 버튼은 흔한 예시일 뿐이니 내 기기 라벨 값을 넣으세요.</span>
+            <div class="inline" style="margin-top:14px">
+              <div>
+                <label for="hours">하루 사용 시간</label>
+                <input id="hours" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8">
+              </div>
+              <div>
+                <label for="days">한 달 사용 일수</label>
+                <input id="days" type="number" inputmode="numeric" min="1" max="31" step="1" value="30">
+              </div>
+            </div>
+            <span class="hint" id="kwh-out">한 달 사용량: 60.0 kWh</span>
+          </div>
+
+          <div class="field">
+            <label for="fuel">연료비조정요금 (원/kWh)</label>
+            <input id="fuel" type="number" inputmode="decimal" min="-20" max="20" step="0.1" value="5">
+            <span class="hint">2026년 4분기 +5.0원. 분기마다 바뀌므로 고지서의 ‘연료비조정요금’ 항목과 다르면 그 값을 넣으세요.</span>
+          </div>
+
+          <div class="field">
+            <span class="label">이 계산기에 없는 항목</span>
+            <span class="small">복지할인·대가족 할인, 고압 공급 아파트 단가, 검침일까지의 일할 계산은 넣지 않았습니다. 실제 청구액은 할인과 검침일에 따라 달라집니다.</span>
+          </div>
+        </form>
+
+        <div>
+          <div class="result" id="elec-result" aria-live="polite">
+            <div class="label">예상 청구액 (세금·기금 포함)</div>
+            <div class="big"><span id="out-total">70,640</span><small>원</small></div>
+            <dl>
+              <dt>적용 누진 단계</dt><dd id="out-tier">2단계</dd>
+              <dt>기본요금</dt><dd id="out-base">1,600원</dd>
+              <dt>전력량요금</dt><dd id="out-energy">56,190원</dd>
+              <dt>기후환경요금 (9원/kWh)</dt><dd id="out-climate">3,150원</dd>
+              <dt>연료비조정요금</dt><dd id="out-fuel">1,750원</dd>
+              <dt>전기요금계</dt><dd id="out-sub">62,690원</dd>
+              <dt>부가가치세 10%</dt><dd id="out-vat">6,269원</dd>
+              <dt>전력산업기반기금 2.7%</dt><dd id="out-fund">1,690원</dd>
+            </dl>
+            <p class="note" id="out-note">끝수는 부가세 원 미만 반올림, 기금과 청구액 10원 미만 버림으로 계산했습니다. 고지서와 10원 안팎 차이가 날 수 있습니다.</p>
+          </div>
+          <div class="card" style="margin-top:14px">
+            <h3>구간 경계에서 생기는 일</h3>
+            <p class="small" id="out-edge">400kWh에서 401kWh로 1kWh만 넘어도 3단계 기본요금 7,300원이 통째로 붙어 청구액이 약 6,780원 뜁니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-table">
+      <h2 id="h-table">적용한 요금표</h2>
+      <table>
+        <caption>한국전력 주택용 전력(저압) — 2023년 11월 9일 적용, 2026년 12월 현재 유지</caption>
+        <thead><tr><th>구간</th><th>일반 기간</th><th>여름(7~8월)</th><th class="num">기본요금</th><th class="num">전력량요금</th></tr></thead>
+        <tbody>
+          <tr><td>1단계</td><td>200kWh 이하</td><td>300kWh 이하</td><td class="num">910원</td><td class="num">120.0원/kWh</td></tr>
+          <tr><td>2단계</td><td>201~400kWh</td><td>301~450kWh</td><td class="num">1,600원</td><td class="num">214.6원/kWh</td></tr>
+          <tr><td>3단계</td><td>400kWh 초과</td><td>450kWh 초과</td><td class="num">7,300원</td><td class="num">307.3원/kWh</td></tr>
+          <tr><td>슈퍼유저</td><td colspan="2">7~8월·12~2월 1,000kWh 초과분</td><td class="num">—</td><td class="num">736.2원/kWh</td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin-top:10px">기본요금은 그달 사용량이 속한 단계 하나만 붙고, 전력량요금은 구간별로 나눠 더합니다. 예를 들어 350kWh는 기본요금 1,600원 + 200kWh×120.0원 + 150kWh×214.6원입니다.</p>
+    </section>
+
+    <section aria-labelledby="h-how">
+      <h2 id="h-how">계산식과 한계</h2>
+      <ul class="plain">
+        <li><strong>청구액 =</strong> (기본요금 + 전력량요금 + 기후환경요금 9원×kWh + 연료비조정요금×kWh) + 부가가치세 10% + 전력산업기반기금 2.7%.</li>
+        <li><strong>반영하지 않은 것:</strong> 고압 공급 아파트, 복지할인·대가족 할인, 월 1,000kWh 초과 구간의 일부 처리, 검침일까지의 일할 계산, 필수사용량 보장공제.</li>
+        <li><strong>기기 계산의 가정:</strong> 소비전력이 사용 시간 내내 일정하다고 봅니다. 실제로는 가열·대기 모드에 따라 달라지므로 kWh는 최대값에 가깝습니다.</li>
+      </ul>
+      <div class="note-box" style="margin-top:14px"><strong>확인 방법:</strong> 계산 결과와 고지서가 크게 다르면 고지서의 ‘사용량’, ‘연료비조정요금’, ‘복지할인’ 세 줄을 먼저 비교해 보세요. 대부분 여기서 차이가 납니다.</div>
+    </section>
+
+    <section aria-labelledby="h-ref">
+      <h2 id="h-ref">참고한 자료</h2>
+      <p class="small">요금표와 부과 항목은 아래 1차 자료에서 확인했습니다. 링크는 참고용이며, 이 페이지와 수익 관계가 없습니다.</p>
+      <ul class="plain">
+        <li><a href="https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp" target="_blank" rel="noopener nofollow">한국전력 사이버지점 — 주택용 전력(저압) 요금표</a></li>
+        <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener nofollow">국가법령정보센터 — 전기사업법 시행령(전력산업기반기금 1,000분의 27)</a></li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">서</span>
+          <span>생활 계산도구<small>SUPPORTER LIFE</small></span></a>
+        <p>전기요금, 2027년 4대보험, 겨울 여행 수하물 규정을 직접 계산해 보는 무료 도구입니다. 입력값은 서버로 전송되지 않고 이 브라우저 안에서만 계산됩니다.</p>
+      </div>
+      <nav aria-label="바닥글 도구 목록"><ul class="foot-nav">        <li><a href="index.html">도구 소개</a></li>
+        <li><a href="electricity.html">전기요금 계산기</a></li>
+        <li><a href="salary.html">2027 4대보험</a></li>
+        <li><a href="travel-check.html">여행 수하물 체크</a></li></ul></nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 서포터 라이프 · 요금·요율 기준일 2026년 12월 13일 · 개인정보 수집 없음</span>
+      <a href="index.html">도구 소개로</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var fmt = function(n){ return Math.round(n).toLocaleString('ko-KR'); };
+  var fl = function(n){ return Math.floor(n + 1e-6); };
+  var $ = function(id){ return document.getElementById(id); };
+  var mode = $('mode-kwh'), season = $('season'), kwhIn = $('kwh'), watt = $('watt'),
+      hours = $('hours'), days = $('days'), fuelIn = $('fuel'),
+      blockKwh = $('block-kwh'), blockDevice = $('block-device'), kwhOut = $('kwh-out');
+
+  function syncMode(){
+    var device = mode.value === 'device';
+    blockKwh.hidden = device; blockDevice.hidden = !device;
+    calc();
+  }
+  function deviceKwh(){
+    var w = parseFloat(watt.value)||0, h = parseFloat(hours.value)||0, d = parseFloat(days.value)||0;
+    return w * h * d / 1000;
+  }
+  function currentKwh(){
+    if (mode.value === 'device'){ var k = deviceKwh(); kwhOut.textContent = '한 달 사용량: ' + k.toFixed(1) + ' kWh'; return k; }
+    return Math.max(0, parseFloat(kwhIn.value)||0);
+  }
+  function calc(){
+    var kwh = currentKwh();
+    var s = season.value;
+    var b1 = s === 'summer' ? 300 : 200;
+    var b2 = s === 'summer' ? 450 : 400;
+    var base = kwh <= b1 ? 910 : (kwh <= b2 ? 1600 : 7300);
+    var energy = 0;
+    var tier = kwh <= b1 ? '1단계' : (kwh <= b2 ? '2단계' : '3단계');
+    var lower = Math.min(kwh, b1);
+    energy += lower * 120.0;
+    if (kwh > b1){ var mid = Math.min(kwh, b2) - b1; energy += mid * 214.6; }
+    if (kwh > b2){ energy += (kwh - b2) * 307.3; }
+    var superQty = 0;
+    if ((s === 'summer' || s === 'winter') && kwh > 1000){
+      superQty = kwh - 1000;
+      energy += superQty * (736.2 - 307.3); // 3단계 단가로 이미 계산된 몫을 슈퍼유저 단가로 보정
+    }
+    var climate = kwh * 9.0;
+    var fuelRate = parseFloat(fuelIn.value); if (isNaN(fuelRate)) fuelRate = 0;
+    var fuel = kwh * fuelRate;
+    var sub = fl(base + energy + climate + fuel);
+    var vat = Math.round(sub * 0.10);
+    var fund = fl(sub * 0.027 / 10) * 10;
+    var total = fl((sub + vat + fund) / 10) * 10;
+
+    $('out-total').textContent = fmt(total);
+    $('out-tier').textContent = superQty > 0 ? tier + ' + 슈퍼유저' : tier;
+    $('out-base').textContent = fmt(base) + '원';
+    $('out-energy').textContent = fmt(energy) + '원';
+    $('out-climate').textContent = fmt(climate) + '원';
+    $('out-fuel').textContent = fmt(fuel) + '원';
+    $('out-sub').textContent = fmt(sub) + '원';
+    $('out-vat').textContent = fmt(vat) + '원';
+    $('out-fund').textContent = fmt(fund) + '원';
+    $('out-note').textContent = kwh.toFixed(1).replace(/\.0$/, '') + 'kWh 기준 · 끝수는 부가세 원 미만 반올림, 기금과 청구액 10원 미만 버림. 고지서와 10원 안팎 차이가 날 수 있습니다.';
+
+    var edge = $('out-edge');
+    if (s === 'summer'){
+      edge.textContent = '여름에는 누진 경계가 300·450kWh로 넓어져 같은 사용량도 1만 원 안팎 덜 나옵니다. 450kWh에서 451kWh로 넘으면 3단계 기본요금이 붙어 약 6,790원이 뜁니다.';
+    } else {
+      edge.textContent = '400kWh에서 401kWh로 1kWh만 넘어도 3단계 기본요금 7,300원이 통째로 붙어 청구액이 약 6,780원 뜁니다. 경계 직전이라면 남은 날 사용량을 조금만 줄여도 효과가 큽니다.';
+    }
+    if (superQty > 0){
+      edge.textContent = '1,000kWh를 넘어 ' + superQty.toFixed(0) + 'kWh에 슈퍼유저 단가 736.2원이 적용됐습니다. 이 구간은 7~8월과 12~2월에만 붙습니다.';
+    }
+  }
+  mode.addEventListener('change', syncMode);
+  [season, kwhIn, watt, hours, days, fuelIn].forEach(function(el){
+    el.addEventListener('input', calc); el.addEventListener('change', calc);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-watt]'), function(b){
+    b.addEventListener('click', function(){ watt.value = b.getAttribute('data-watt'); calc(); });
+  });
+  syncMode();
+})();
+</script>
+
+</body>
+</html>

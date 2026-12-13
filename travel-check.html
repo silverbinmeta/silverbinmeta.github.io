@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>겨울 여행 수하물·보조배터리 체크리스트 — Wh 계산 | 서포터 라이프</title>
+<meta name="description" content="2026년 4월 20일 시행 규정 기준. 보조배터리 mAh를 Wh로 계산해 기내 반입 가능 여부를 확인하고, 겨울 여행 수하물 18항목을 체크리스트로 점검합니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://silverbinmeta.github.io/travel-check.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="서포터 라이프 계산도구">
+<meta property="og:title" content="겨울 여행 수하물·보조배터리 체크">
+<meta property="og:description" content="2026년 4월 20일 시행 규정 기준. 보조배터리 mAh를 Wh로 계산해 기내 반입 가능 여부를 확인하고, 겨울 여행 수하물 18항목을 체크리스트로 점검합니다.">
+<meta property="og:url" content="https://silverbinmeta.github.io/travel-check.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#134e3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23134e3a'/%3E%3Cpath d='M20 44V20h5.5v9.5h13V20H44v24h-5.5v-9.5h-13V44z' fill='%23f5efe2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">서</span>
+      <span>생활 계산도구<small>SUPPORTER LIFE</small></span></a>
+    <nav aria-label="도구 목록"><ul>      <li><a href="index.html">도구 소개</a></li>
+      <li><a href="electricity.html">전기요금 계산기</a></li>
+      <li><a href="salary.html">2027 4대보험</a></li>
+      <li><a href="travel-check.html" aria-current="page">여행 수하물 체크</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">도구 03 · 겨울 여행 수하물</p>
+      <h1>보조배터리와 겨울 가방,<br><em>출발 전에</em> 확인하세요</h1>
+      <p class="lead">2026년 4월 20일부터 국제기준이 바뀌었습니다. 보조배터리는 160Wh 이하 1인당 2개까지 기내 반입, 위탁수하물은 금지, 기내 충전과 사용은 전면 금지입니다. mAh를 Wh로 바꿔 내 보조배터리가 어디에 해당하는지 확인하고, 아래 체크리스트로 가방을 점검하세요.</p>
+      <ul class="meta-line"><li>규정 시행일 2026.4.20</li><li>체크 표시는 이 브라우저에만 저장</li><li>위탁·기내 동시 점검</li></ul>
+    </div>
+
+    <section aria-labelledby="h-wh">
+      <h2 id="h-wh">1. 보조배터리 용량 확인</h2>
+      <p class="small">보조배터리 겉면에는 mAh로 적혀 있고, 항공 규정은 Wh로 따집니다. Wh = mAh × V ÷ 1000 입니다. 전압 표시가 없으면 휴대폰용은 보통 3.7V로 계산합니다.</p>
+      <div class="calc">
+        <form class="card" novalidate>
+          <div class="inline">
+            <div class="field">
+              <label for="mah">표시 용량 (mAh)</label>
+              <input id="mah" type="number" inputmode="numeric" min="0" max="100000" step="100" value="20000">
+            </div>
+            <div class="field">
+              <label for="volt">전압 (V)</label>
+              <input id="volt" type="number" inputmode="decimal" min="1" max="24" step="0.1" value="3.7">
+            </div>
+          </div>
+          <div class="chip-row" role="group" aria-label="용량 예시">
+            <button type="button" class="chip" data-mah="5000">5,000mAh</button>
+            <button type="button" class="chip" data-mah="10000">10,000mAh</button>
+            <button type="button" class="chip" data-mah="20000">20,000mAh</button>
+            <button type="button" class="chip" data-mah="27000">27,000mAh</button>
+          </div>
+          <p class="small" style="margin-top:12px">표시가 지워졌거나 확인할 수 없으면 항공사가 운송을 거절할 수 있습니다. 제품 라벨 사진을 찍어 두면 현장에서 설명하기 쉽습니다.</p>
+        </form>
+        <div class="result" id="wh-result" aria-live="polite">
+          <div class="label">계산된 용량</div>
+          <div class="big"><span id="out-wh">74.0</span><small>Wh</small></div>
+          <dl>
+            <dt>기내 반입</dt><dd id="out-cabin">가능 · 2개까지</dd>
+            <dt>위탁수하물</dt><dd id="out-check">불가</dd>
+            <dt>항공사 승인</dt><dd id="out-approve">불필요</dd>
+          </dl>
+          <p class="note" id="out-whnote">100Wh 이하이므로 1인당 2개까지 기내에 반입할 수 있습니다. 위탁수하물에는 넣을 수 없습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-list">
+      <h2 id="h-list">2. 출발 전 체크리스트</h2>
+      <div class="card">
+        <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+        <p class="progress-label" id="bar-label" aria-live="polite">0 / 18 항목 완료</p>
+      </div>
+
+      <fieldset style="margin-top:14px">
+        <legend>보조배터리·배터리</legend>
+        <label class="task"><input type="checkbox" data-key="b1"><span><em>용량 표시</em>가 있는 보조배터리만 챙겼다 (Wh 또는 mAh·V)</span></label>
+        <label class="task"><input type="checkbox" data-key="b2"><span>보조배터리는 <em>1인당 2개 이하</em>이고, 100Wh를 넘는 것은 항공사 승인을 받았다</span></label>
+        <label class="task"><input type="checkbox" data-key="b3"><span>보조배터리를 <em>위탁수하물에 넣지 않았다</em> (기내 반입만 가능)</span></label>
+        <label class="task"><input type="checkbox" data-key="b4"><span>전극 부분을 <em>절연테이프나 개별 비닐백</em>으로 감쌌다</span></label>
+        <label class="task"><input type="checkbox" data-key="b5"><span>기내에서 <em>충전·사용하지 않을</em> 준비를 했다 (사용 전면 금지)</span></label>
+        <label class="task"><input type="checkbox" data-key="b6"><span>선반이 아니라 <em>몸에 직접 소지</em>하거나 좌석 앞 주머니에 넣을 가방을 정했다</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>기내 가방</legend>
+        <label class="task"><input type="checkbox" data-key="c1"><span>액체·젤류는 <em>100ml 이하 용기</em>에 담아 1L 비닐백 하나에 넣었다</span></label>
+        <label class="task"><input type="checkbox" data-key="c2"><span>노트북·태블릿을 <em>꺼내기 쉬운 자리</em>에 넣었다</span></label>
+        <label class="task"><input type="checkbox" data-key="c3"><span>여권·탑승권·결제 카드를 <em>한 파우치</em>에 모았다</span></label>
+        <label class="task"><input type="checkbox" data-key="c4"><span>상비약과 처방약을 <em>원래 용기</em>에 담아 기내 가방에 넣었다</span></label>
+        <label class="task"><input type="checkbox" data-key="c5"><span>목베개·여분 양말·얇은 겉옷을 넣어 <em>기내 온도</em>에 대비했다</span></label>
+        <label class="task"><input type="checkbox" data-key="c6"><span>휴대폰 충전 케이블은 있지만 <em>보조배터리로 충전할 계획은 없다</em></span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>위탁 수하물</legend>
+        <label class="task"><input type="checkbox" data-key="d1"><span>항공사 <em>위탁 무게 한도</em>를 확인했다 (예: 23kg, 항공사·운임별 상이)</span></label>
+        <label class="task"><input type="checkbox" data-key="d2"><span>보조배터리·여분 리튬배터리·전자담배가 <em>위탁 가방에 없다</em></span></label>
+        <label class="task"><input type="checkbox" data-key="d3"><span>깨지기 쉬운 물건은 옷 사이에 넣고 <em>충격 완충</em>을 했다</span></label>
+        <label class="task"><input type="checkbox" data-key="d4"><span>겨울 코트·패딩은 <em>압축팩</em>에 넣어 부피를 줄였다</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>겨울 건강·서류</legend>
+        <label class="task"><input type="checkbox" data-key="e1"><span>여권 <em>유효기간 6개월 이상</em> 남았는지 확인했다 (국가별 상이)</span></label>
+        <label class="task"><input type="checkbox" data-key="e2"><span>로밍 또는 <em>eSIM</em>을 미리 준비하고 개통 방법을 저장했다</span></label>
+        <label class="task"><input type="checkbox" data-key="e3"><span>카드 <em>해외결제</em> 가능 여부와 분실 신고 번호를 확인했다</span></label>
+        <label class="task"><input type="checkbox" data-key="e4"><span>보온병·보습제·핫팩 등 <em>겨울 용품</em>을 챙기고, 핫팩은 기내 반입 규정을 확인했다</span></label>
+      </fieldset>
+
+      <div class="btn-row">
+        <button type="button" class="btn ghost" id="reset">체크 초기화</button>
+        <button type="button" class="btn" id="print">체크리스트 인쇄·PDF</button>
+      </div>
+      <p class="small" style="margin-top:10px">체크 표시는 이 브라우저에만 저장되고 서버로 보내지 않습니다. 인쇄 창에서 ‘PDF로 저장’을 고르면 종이 없이 보관할 수 있습니다.</p>
+    </section>
+
+    <section aria-labelledby="h-rule">
+      <h2 id="h-rule">규정 요약</h2>
+      <table>
+        <caption>2026년 4월 20일 시행 · 국토교통부 고시 및 항공사 안내 기준</caption>
+        <thead><tr><th>용량</th><th>기내 반입</th><th>위탁 수하물</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>100Wh 이하 (약 27,000mAh·3.7V)</td><td>2개까지</td><td>불가</td><td>단락 방지 처리 필요</td></tr>
+          <tr><td>100Wh 초과 ~ 160Wh 이하 (약 43,000mAh)</td><td>2개까지</td><td>불가</td><td>항공사 승인 필요, 100Wh 초과분과 합산 2개</td></tr>
+          <tr><td>160Wh 초과</td><td>불가</td><td>불가</td><td>운송 금지</td></tr>
+          <tr><td>여분 리튬배터리(교체용)</td><td>100Wh 이하 5개</td><td>불가</td><td>100~160Wh는 승인 후 2개</td></tr>
+        </tbody>
+      </table>
+      <ul class="plain" style="margin-top:12px">
+        <li>기내에서 보조배터리 자체를 충전하거나, 보조배터리로 다른 기기를 충전하는 행위는 금지입니다.</li>
+        <li>보조배터리는 머리 위 선반에 두지 말고 직접 소지하거나 좌석 앞 주머니에 보관합니다.</li>
+        <li>항공사·기종·노선에 따라 더 엄격한 기준이 있을 수 있으니, 예약한 항공사 안내를 한 번 더 확인하세요.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-ref">
+      <h2 id="h-ref">참고한 자료</h2>
+      <p class="small">규정은 아래 1차 자료에서 확인했습니다. 링크는 참고용이며 수익 관계가 없습니다.</p>
+      <ul class="plain">
+        <li><a href="https://www.molit.go.kr/" target="_blank" rel="noopener nofollow">국토교통부 — 보조배터리 기내 안전관리 강화(2026.4.8 보도자료)</a></li>
+        <li><a href="https://www.avsec365.or.kr/" target="_blank" rel="noopener nofollow">항공보안365 — 기내 반입금지 물품(보조배터리)</a></li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">서</span>
+          <span>생활 계산도구<small>SUPPORTER LIFE</small></span></a>
+        <p>전기요금, 2027년 4대보험, 겨울 여행 수하물 규정을 직접 계산해 보는 무료 도구입니다. 입력값은 서버로 전송되지 않고 이 브라우저 안에서만 계산됩니다.</p>
+      </div>
+      <nav aria-label="바닥글 도구 목록"><ul class="foot-nav">        <li><a href="index.html">도구 소개</a></li>
+        <li><a href="electricity.html">전기요금 계산기</a></li>
+        <li><a href="salary.html">2027 4대보험</a></li>
+        <li><a href="travel-check.html">여행 수하물 체크</a></li></ul></nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 서포터 라이프 · 요금·요율 기준일 2026년 12월 13일 · 개인정보 수집 없음</span>
+      <a href="index.html">도구 소개로</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var mah = $('mah'), volt = $('volt');
+
+  function calcWh(){
+    var m = Math.max(0, parseFloat(mah.value)||0);
+    var v = Math.max(0, parseFloat(volt.value)||0);
+    var wh = m * v / 1000;
+    $('out-wh').textContent = wh.toFixed(1);
+    var cabin, check, approve, note;
+    if (wh <= 100){
+      cabin = '가능 · 2개까지'; check = '불가'; approve = '불필요';
+      note = '100Wh 이하이므로 1인당 2개까지 기내에 반입할 수 있습니다. 위탁수하물에는 넣을 수 없습니다.';
+    } else if (wh <= 160){
+      cabin = '가능 · 2개까지'; check = '불가'; approve = '필요';
+      note = '100Wh를 넘어 160Wh 이하입니다. 항공사 승인을 받아야 기내에 반입할 수 있고, 100Wh 초과분끼리 합산해 2개까지입니다.';
+    } else {
+      cabin = '불가'; check = '불가'; approve = '불가';
+      note = '160Wh를 넘으면 기내·위탁 모두 운송할 수 없습니다. 다른 배터리를 쓰거나 현지에서 구입하는 편이 낫습니다.';
+    }
+    $('out-cabin').textContent = cabin;
+    $('out-check').textContent = check;
+    $('out-approve').textContent = approve;
+    $('out-whnote').textContent = note;
+    var box = $('wh-result');
+    box.classList.toggle('warn', wh > 160);
+  }
+  [mah, volt].forEach(function(el){ el.addEventListener('input', calcWh); });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-mah]'), function(b){
+    b.addEventListener('click', function(){ mah.value = b.getAttribute('data-mah'); calcWh(); });
+  });
+  calcWh();
+
+  var KEY = 'supporter-travel-check-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.task input[type=checkbox]'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ saved = {}; }
+  boxes.forEach(function(b){
+    if (saved[b.getAttribute('data-key')]) b.checked = true;
+    b.addEventListener('change', persist);
+  });
+
+  function persist(){
+    var data = {};
+    boxes.forEach(function(b){ if (b.checked) data[b.getAttribute('data-key')] = 1; });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){}
+    updateBar();
+  }
+  function updateBar(){
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    var pct = boxes.length ? (done / boxes.length * 100) : 0;
+    $('bar').style.width = pct.toFixed(0) + '%';
+    $('bar-label').textContent = done + ' / ' + boxes.length + ' 항목 완료';
+  }
+  $('reset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    persist();
+  });
+  $('print').addEventListener('click', function(){ window.print(); });
+  updateBar();
+})();
+</script>
+
+</body>
+</html>

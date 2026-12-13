@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027년 4대보험 간이 계산기 — 국민연금 5%·건강보험 3.595% | 서포터 라이프</title>
+<meta name="description" content="2027년 1월부터 국민연금 근로자 부담 5%. 세전 월급으로 국민연금·건강보험·장기요양·고용보험 공제액과 공제 후 금액을 계산합니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://silverbinmeta.github.io/salary.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="서포터 라이프 계산도구">
+<meta property="og:title" content="2027년 4대보험 간이 계산기">
+<meta property="og:description" content="2027년 1월부터 국민연금 근로자 부담 5%. 세전 월급으로 국민연금·건강보험·장기요양·고용보험 공제액과 공제 후 금액을 계산합니다.">
+<meta property="og:url" content="https://silverbinmeta.github.io/salary.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#134e3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23134e3a'/%3E%3Cpath d='M20 44V20h5.5v9.5h13V20H44v24h-5.5v-9.5h-13V44z' fill='%23f5efe2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">서</span>
+      <span>생활 계산도구<small>SUPPORTER LIFE</small></span></a>
+    <nav aria-label="도구 목록"><ul>      <li><a href="index.html">도구 소개</a></li>
+      <li><a href="electricity.html">전기요금 계산기</a></li>
+      <li><a href="salary.html" aria-current="page">2027 4대보험</a></li>
+      <li><a href="travel-check.html">여행 수하물 체크</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">도구 02 · 2027년 4대보험</p>
+      <h1>2027년 1월 월급,<br><em>얼마가 빠지나</em></h1>
+      <p class="lead">2027년 1월부터 국민연금 보험료율이 총 10%로 오르고 근로자 부담은 5%가 됩니다. 건강보험료율은 7.19%로 동결, 장기요양보험료는 건강보험료의 13.90%, 고용보험 실업급여 근로자 부담은 현행 0.9%입니다. 세전 월급을 넣으면 근로자 부담 4대보험료와 공제 후 금액을 계산합니다.</p>
+      <ul class="meta-line"><li>2027.1.1 시행 값 기준</li><li>소득세·지방소득세 제외</li><li>기준소득월액 상한 659만원</li></ul>
+    </div>
+
+    <section aria-labelledby="h-calc">
+      <h2 id="h-calc">계산하기</h2>
+      <div class="calc">
+        <form class="card" id="salary-form" novalidate>
+          <div class="field">
+            <label for="pay">세전 월급 (원)</label>
+            <input id="pay" type="number" inputmode="numeric" min="0" max="20000000" step="10000" value="3000000">
+            <span class="hint">비과세 수당을 빼기 전 금액을 넣어도 되고, 아래 비과세 칸에 식대 등을 따로 넣어도 됩니다.</span>
+          </div>
+          <div class="field">
+            <label for="nontax">월 비과세 금액 (원)</label>
+            <input id="nontax" type="number" inputmode="numeric" min="0" max="2000000" step="10000" value="0">
+            <span class="hint">식대 비과세 한도는 월 20만원입니다. 비과세 항목은 4대보험료 산정 보수에서 빠집니다.</span>
+            <div class="chip-row" role="group" aria-label="비과세 예시">
+              <button type="button" class="chip" data-nontax="0">없음</button>
+              <button type="button" class="chip" data-nontax="200000">식대 20만원</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">적용 요율 선택</span>
+            <label class="checkline" for="emp-ins"><input type="checkbox" id="emp-ins"> 고용보험 1.0% 인상안 적용 <span class="hint" style="display:inline">— 2026년 12월 기준 시행령 공포 전</span></label>
+            <label class="checkline" for="cap-off"><input type="checkbox" id="cap-off"> 국민연금 상·하한 무시 (계산 확인용)</label>
+          </div>
+          <div class="note-box" style="margin-top:4px">이 계산기는 <strong>근로자 부담분</strong>만 계산합니다. 회사가 내는 같은 금액과 고용안정·직업능력개발, 산재보험은 포함되지 않습니다.</div>
+        </form>
+
+        <div>
+          <div class="result" id="salary-result" aria-live="polite">
+            <div class="label">4대보험 근로자 부담 합계</div>
+            <div class="big"><span id="out-sum">299,841</span><small>원 / 월</small></div>
+            <dl>
+              <dt>국민연금 (5%)</dt><dd id="out-pension">150,000원</dd>
+              <dt>건강보험 (3.595%)</dt><dd id="out-health">107,850원</dd>
+              <dt>장기요양 (건보료×13.90%)</dt><dd id="out-care">14,991원</dd>
+              <dt>고용보험 (0.9%)</dt><dd id="out-emp">27,000원</dd>
+              <dt>공제 후 금액 (소득세 전)</dt><dd id="out-after">2,700,159원</dd>
+              <dt>1년 환산</dt><dd id="out-year">3,598,092원</dd>
+            </dl>
+            <p class="note" id="out-note">소득세·지방소득세는 빠져 있습니다. 실제 실수령액은 여기서 간이세액표 기준 원천징수액을 한 번 더 빼야 합니다.</p>
+          </div>
+          <div class="card" style="margin-top:14px">
+            <h3>2026년과 비교</h3>
+            <p class="small" id="out-diff">같은 월급이라면 2026년보다 월 8,320원 더 빠집니다. 국민연금 요율 인상분입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-rates">
+      <h2 id="h-rates">2027년 요율과 확정 상태</h2>
+      <table>
+        <caption>2026년 12월 13일 확인 · 근로자 부담 기준</caption>
+        <thead><tr><th>보험</th><th class="num">전체 요율</th><th class="num">근로자 부담</th><th>확정 상태</th></tr></thead>
+        <tbody>
+          <tr><td>국민연금</td><td class="num">10%</td><td class="num">5%</td><td>확정 (국민연금법 부칙, 단계적 인상)</td></tr>
+          <tr><td>건강보험</td><td class="num">7.19%</td><td class="num">3.595%</td><td>동결 확정 (2026.9. 건강보험정책심의위원회)</td></tr>
+          <tr><td>장기요양</td><td class="num">건강보험료의 13.90%</td><td class="num">건강보험료 × 13.90%</td><td>위원회 의결 (시행령 개정 전)</td></tr>
+          <tr><td>고용보험(실업급여)</td><td class="num">1.8%</td><td class="num">0.9%</td><td>현행 유지 · 1.0% 인상안은 입법예고(공포 전)</td></tr>
+          <tr><td>고용안정·직업능력개발</td><td class="num">0.25~0.85%</td><td class="num">없음</td><td>사업주 전액 부담</td></tr>
+          <tr><td>산재보험</td><td class="num">업종별</td><td class="num">없음</td><td>사업주 전액 부담</td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin-top:10px">장기요양보험료는 건강보험료에 비율을 곱해 계산합니다. 고용보험 1.0% 인상안은 2026년 12월 기준 시행령이 공포되지 않아 기본값을 현행 0.9%로 두었고, 위 체크박스로 인상안을 미리 계산해 볼 수 있습니다.</p>
+    </section>
+
+    <section aria-labelledby="h-assume">
+      <h2 id="h-assume">계산 가정</h2>
+      <ul class="plain">
+        <li>국민연금 기준소득월액은 2026년 7월~2027년 6월 고시 기준 하한 41만원, 상한 659만원을 적용합니다. 상한을 넘는 소득에는 보험료가 더 붙지 않습니다.</li>
+        <li>건강보험 보수월액은 세전 월급에서 비과세 금액을 뺀 값으로 봅니다. 실제로는 전년도 보수총액으로 정한 보수월액이 적용되고, 다음 해 정산이 붙습니다.</li>
+        <li>원 단위 처리는 항목별로 버림 계산했습니다. 공단 고지액과 몇 원 차이가 날 수 있습니다.</li>
+        <li>65세 이후 신규 취업자는 고용보험 실업급여 부담이 면제되는 등 개인 상황에 따른 예외는 반영하지 않았습니다.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-ref">
+      <h2 id="h-ref">참고한 자료</h2>
+      <p class="small">요율은 아래 1차 자료와 2026년 12월 보도로 확인했습니다. 링크는 참고용이며 수익 관계가 없습니다.</p>
+      <ul class="plain">
+        <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener nofollow">국가법령정보센터 — 국민연금법 부칙(연도별 보험료율), 보험료징수법 시행령</a></li>
+        <li><a href="https://www.moel.go.kr/" target="_blank" rel="noopener nofollow">고용노동부 — 고용보험료율 개정안 입법예고</a></li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">서</span>
+          <span>생활 계산도구<small>SUPPORTER LIFE</small></span></a>
+        <p>전기요금, 2027년 4대보험, 겨울 여행 수하물 규정을 직접 계산해 보는 무료 도구입니다. 입력값은 서버로 전송되지 않고 이 브라우저 안에서만 계산됩니다.</p>
+      </div>
+      <nav aria-label="바닥글 도구 목록"><ul class="foot-nav">        <li><a href="index.html">도구 소개</a></li>
+        <li><a href="electricity.html">전기요금 계산기</a></li>
+        <li><a href="salary.html">2027 4대보험</a></li>
+        <li><a href="travel-check.html">여행 수하물 체크</a></li></ul></nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 서포터 라이프 · 요금·요율 기준일 2026년 12월 13일 · 개인정보 수집 없음</span>
+      <a href="index.html">도구 소개로</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){ return Math.round(n).toLocaleString('ko-KR'); };
+  var fl = function(n){ return Math.floor(n + 1e-6); };
+  var payIn = $('pay'), nontaxIn = $('nontax'), empIns = $('emp-ins'), capOff = $('cap-off');
+
+  function calc(){
+    var pay = Math.max(0, parseFloat(payIn.value)||0);
+    var nontax = Math.max(0, parseFloat(nontaxIn.value)||0);
+    if (nontax > pay) nontax = pay;
+    var monthly = pay - nontax;
+
+    // 국민연금: 기준소득월액 하한 41만 / 상한 659만
+    var pBase = monthly;
+    if (!capOff.checked){
+      if (pBase < 410000) pBase = 410000;
+      if (pBase > 6590000) pBase = 6590000;
+    }
+    var pension = fl(pBase * 5 / 100);
+    var health = fl(monthly * 3595 / 100000);
+    var care = fl(health * 139 / 1000);
+    var emp = fl(monthly * (empIns.checked ? 10 : 9) / 1000);
+    var sum = pension + health + care + emp;
+    var after = monthly - sum;
+
+    // 2026년 비교: 국민연금 4.75%, 장기요양 13.14%, 나머지 동일
+    var pension26 = fl(pBase * 475 / 10000);
+    var care26 = fl(health * 1314 / 10000);
+    var emp26 = fl(monthly * 9 / 1000);
+    var sum26 = pension26 + health + care26 + emp26;
+
+    $('out-sum').textContent = fmt(sum);
+    $('out-pension').textContent = fmt(pension) + '원';
+    $('out-health').textContent = fmt(health) + '원';
+    $('out-care').textContent = fmt(care) + '원';
+    $('out-emp').textContent = fmt(emp) + '원' + (empIns.checked ? ' (인상안)' : '');
+    $('out-after').textContent = fmt(after) + '원';
+    $('out-year').textContent = fmt(sum * 12) + '원';
+
+    var diff = sum - sum26;
+    var diffEl = $('out-diff');
+    if (monthly === 0){
+      diffEl.textContent = '월급을 입력하면 2026년과의 차이를 보여 줍니다.';
+    } else if (diff === 0){
+      diffEl.textContent = '이 조건에서는 2026년과 공제액이 같습니다.';
+    } else {
+      diffEl.textContent = '같은 월급이라면 2026년(' + fmt(sum26) + '원)보다 월 ' + fmt(diff) + '원, 1년 ' + fmt(diff * 12) + '원 더 빠집니다. 국민연금 요율 인상과 장기요양 비율 조정분입니다.';
+    }
+
+    var note = '소득세·지방소득세는 빠져 있습니다. 실제 실수령액은 여기서 간이세액표 기준 원천징수액을 한 번 더 빼야 합니다.';
+    if (monthly > 0 && pBase !== monthly) note = '국민연금 기준소득월액 상·하한(41만~659만원)이 적용됐습니다. ' + note;
+    $('out-note').textContent = note;
+  }
+  [payIn, nontaxIn].forEach(function(el){ el.addEventListener('input', calc); });
+  [empIns, capOff].forEach(function(el){ el.addEventListener('change', calc); });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-nontax]'), function(b){
+    b.addEventListener('click', function(){ nontaxIn.value = b.getAttribute('data-nontax'); calc(); });
+  });
+  calc();
+})();
+</script>
+
+</body>
+</html>
