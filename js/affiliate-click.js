@@ -1,4 +1,7 @@
 /* 실버빈 affiliate_click 추적 v2 — 2026-12-18 (주식회사 실버빈)
+ * 서포터 팀 확장판 v2.0-supporter (2026-12-19): G마켓·KKday·클룩·트립닷컴·쿠팡 단축(coupa.ng) 도메인 추가,
+ *   channelOf: silverbin.synology.me→nas_wp / silverbinmeta.github.io→gh, linkInfo: G마켓 /gate/curator/{코드} 추출,
+ *   affiliate_partner·link_url·page_location·transport_type('beacon') 추가, 중복 차단 3초.
  *
  * v1(2026-12-06)의 4개 파라미터를 그대로 보내면서, 커멘더 긴급 지시(2026-12-18 작업 2)에 따라
  *   ① 제휴 링크 ID (subId 우선, 없으면 링크 단축코드)   → affiliate_link_id·affiliate_subid·affiliate_link_code
@@ -21,7 +24,7 @@
  *   - 티스토리: 스킨 파일업로드 images/affiliate-click.js (스킨 HTML 이 이 파일을 가리킴)
  *   - 블로거  : 테마 XML </body> 앞 스크립트 전문(CDATA)
  * 전제: 페이지에 GA4 스트림이 이미 로드돼 있어야 한다.
- *   티스토리 G-CV2RD5R1EE / 블로거 G-PHB4T9XB58
+ *   서포터 4개 사이트 GA4: G-1M1VCT48PS (티스토리·나스 WP·블로거·GitHub Pages)
  *
  * 파라미터(커멘더 표준 4개 유지)
  *   affiliate_product_name, affiliate_site, affiliate_article_url, affiliate_link_position
@@ -47,13 +50,6 @@
  *   <a href="https://link.coupang.com/a/..." rel="sponsored nofollow noopener"
  *      data-aff-product="드리미 L10s 울트라 Gen3" data-aff-site="쿠팡파트너스"
  *      data-aff-position="본문 상단">…</a>
- *
- * 서포터 팀 확장 (2026-12-19, silverbinmeta.github.io /js/affiliate-click.js)
- *   · channelOf(): silverbin.synology.me → 'nas_wp', silverbinmeta.github.io → 'gh'
- *   · 제휴 도메인 추가: G마켓(link.gmarket.co.kr·gmarket.co.kr), KKday(kkday.com),
- *     클룩(3ha.in·klook.com), 쿠팡 단축(coupa.ng), 트립닷컴(trip.com)
- *   · G마켓 /gate/curator/{코드} → affiliate_link_code·affiliate_link_id로 추출
- *   · 전제 GA4: G-1M1VCT48PS (GitHub Pages는 <script src="/js/affiliate-click.js" defer>)
  */
 (function () {
   if (window.__sbAffClickV2) return;
@@ -62,19 +58,31 @@
   var AFF_RE = /(link\.coupang\.com|coupang\.com|coupa\.ng|link\.gmarket\.co\.kr|gmarket\.co\.kr|kkday\.com|3ha\.in|klook\.com|trip\.com|silverbin\.co\.kr|aliexpress\.com|iherb\.com|oliveyoung\.co\.kr|gift-link\.kakao\.com)/i;
   var SITE_MAP = [
     [/gift-link\.kakao\.com/i, '카카오 선물하기 큐레이터'],
-    [/link\.coupang\.com|coupang\.com|coupa\.ng/i, '쿠팡파트너스'],
-    [/link\.gmarket\.co\.kr|gmarket\.co\.kr/i, 'G마켓 큐레이터'],
+    [/gmarket\.co\.kr/i, 'G마켓 큐레이터'],
     [/kkday\.com/i, 'KKday'],
     [/3ha\.in|klook\.com/i, '클룩'],
     [/trip\.com/i, '트립닷컴'],
+    [/link\.coupang\.com|coupang\.com|coupa\.ng/i, '쿠팡파트너스'],
     [/silverbin\.co\.kr/i, '실버빈 자사몰'],
     [/aliexpress\.com/i, '알리익스프레스'],
     [/iherb\.com/i, '아이허브'],
     [/oliveyoung\.co\.kr/i, '올리브영']
   ];
-  var BOT_RE = /(bot|crawler|spider|slurp|googlebot|bingbot|yandex|baiduspider|duckduckbot|ahrefs|semrush|mj12|dotbot|petalbot|bytespider|gptbot|claudebot|anthropic|headlesschrome|phantomjs|puppeteer|playwright|selenium|lighthouse|pagespeed|gtmetrix|pingdom|uptimebot|facebookexternalhit|ia_archiver|archive\.org|crawler4j|scrapy|curl|wget|python-requests|python-urllib|axios|node-fetch|undici|go-http-client|okhttp|httpclient|libwww|yeti|daumoa|daum\/|kakaotalk-scrap)/i;
+  var PARTNER_MAP = [
+    [/gmarket\.co\.kr/i, 'gmarket'],
+    [/kkday\.com/i, 'kkday'],
+    [/3ha\.in|klook\.com/i, 'klook'],
+    [/trip\.com/i, 'trip'],
+    [/coupang\.com|coupa\.ng/i, 'coupang'],
+    [/aliexpress\.com/i, 'aliexpress'],
+    [/iherb\.com/i, 'iherb'],
+    [/oliveyoung\.co\.kr/i, 'oliveyoung'],
+    [/silverbin\.co\.kr/i, 'silverbin'],
+    [/gift-link\.kakao\.com/i, 'kakao']
+  ];
+  var BOT_RE = /(bot|crawler|spider|slurp|googlebot|bingbot|yandex|baiduspider|duckduckbot|ahrefs|semrush|mj12|dotbot|petalbot|bytespider|gptbot|claudebot|anthropic|headlesschrome|phantomjs|puppeteer|playwright|selenium|lighthouse|pagespeed|gtmetrix|pingdom|uptimebot|facebookexternalhit|ia_archiver|archive\.org|crawler4j|scrapy|yeti|daumoa|kakaotalk-scrap|curl|wget|python-requests|python-urllib|httpx|axios|node-fetch|okhttp|go-http-client|postman|insomnia|feedfetcher|applebot|bingpreview|skypeuripreview|whatsapp|telegrambot|discordbot|slackbot|embedly|outbrain|pinterest|vkshare|redditbot)/i;
   var SEEN_TTL_MS = 30 * 60 * 1000;   /* 같은 페이지에서 같은 링크는 30분에 1번 */
-  var DUP_WINDOW_MS = 2000;            /* 같은 링크 2초 내 재클릭은 duplicate */
+  var DUP_WINDOW_MS = 3000;            /* 같은 링크 3초 내 재클릭은 duplicate (작업 지시 3초) */
   var ANCHOR_DEBOUNCE_MS = 800;        /* 같은 앵커 연타 */
   var MAX_LOG = 60;
 
@@ -165,22 +173,21 @@
     if (/(^|\.)coupang\.com$/i.test(host)) {
       var mc = path.match(/\/a\/([^\/?#]+)/i);
       if (mc) code = mc[1];
-    } else if (/(^|\.)coupa\.ng$/i.test(host)) {
-      var segsC = path.split('/').filter(function (x) { return !!x; });
-      code = segsC.length ? segsC[segsC.length - 1] : host;
-    } else if (/(^|\.)gmarket\.co\.kr$/i.test(host)) {
+      else { var csegs = path.split('/').filter(function (x) { return !!x; }); code = csegs.length ? csegs[csegs.length - 1] : 'coupang'; }
+    } else if (/coupa\.ng$/i.test(host)) {
+      var cn = path.split('/').filter(function (x) { return !!x; });
+      code = cn.length ? cn[cn.length - 1] : host;
+    } else if (/gmarket\.co\.kr$/i.test(host)) {
       var mg = path.match(/\/gate\/curator\/([^\/?#]+)/i);
       if (mg) code = mg[1];
-      else {
-        var segsG = path.split('/').filter(function (x) { return !!x; });
-        code = segsG.length ? segsG[segsG.length - 1] : host;
-      }
+      else { var gsegs = path.split('/').filter(function (x) { return !!x; }); code = gsegs.length ? gsegs[gsegs.length - 1] : 'gmarket'; }
     } else if (/gift-link\.kakao\.com/i.test(host)) {
       var mk = path.match(/\/c\/([^\/?#]+)/i);
       if (mk) code = mk[1];
     } else if (/silverbin\.co\.kr/i.test(host)) {
       code = path.replace(/^\/+|\/+$/g, '') || 'root';
     } else {
+      /* KKday /kkday.com/ko/product/{id}, 클룩 3ha.in/r/{id}·klook.com/... → 마지막 경로 조각 */
       var segs = path.split('/').filter(function (x) { return !!x; });
       code = segs.length ? segs[segs.length - 1] : host;
     }
@@ -225,10 +232,10 @@
       [/(^|\.)tistory\.com$/, '내부:티스토리'],
       [/(^|\.)blogspot\.com$/, '내부:블로거'],
       [/(^|\.)wordpress\.com$/, '내부:워드프레스'],
+      [/(^|\.)silverbin\.synology\.me$/, '내부:나스 WP'],
+      [/(^|\.)github\.io$/, '내부:GitHub Pages'],
       [/(^|\.)blog\.naver\.com$/, '내부:네이버'],
-      [/(^|\.)silverbin\.co\.kr$/, '내부:자사몰'],
-      [/(^|\.)silverbin\.synology\.me$/, '내부:나스WP'],
-      [/(^|\.)silverbinmeta\.github\.io$/, '내부:GitHub']
+      [/(^|\.)silverbin\.co\.kr$/, '내부:자사몰']
     ];
     for (var j = 0; j < RULES.length; j++) if (RULES[j][0].test(host)) return { inflow: RULES[j][1], source: host };
     var own = (location && location.hostname ? location.hostname.toLowerCase().replace(/^www\./, '') : '');
@@ -238,13 +245,13 @@
 
   function channelOf(articleUrl) {
     var host = hostOf(articleUrl);
+    if (/(^|\.)silverbin\.synology\.me$/.test(host)) return 'nas_wp';
+    if (/(^|\.)github\.io$/.test(host)) return 'gh';
     if (/(^|\.)tistory\.com$/.test(host)) return 'ts';
     if (/(^|\.)blogspot\.com$/.test(host)) return 'bg';
     if (/(^|\.)wordpress\.com$/.test(host)) return 'wp';
     if (/(^|\.)blog\.naver\.com$/.test(host)) return 'nv';
     if (/(^|\.)silverbin\.co\.kr$/.test(host)) return 'shop';
-    if (/(^|\.)silverbin\.synology\.me$/.test(host)) return 'nas_wp';
-    if (/(^|\.)silverbinmeta\.github\.io$/.test(host)) return 'gh';
     return 'other';
   }
 
@@ -255,7 +262,10 @@
     var last = segs.length ? segs[segs.length - 1] : '';
     if (!last) return 'root';
     /* 티스토리 숫자 편번호는 그대로, 블로거는 날짜/슬러그 조합 */
-    if (segs.length >= 3 && /^20\d\d$/.test(segs[0])) return segs.slice(-2).join('/');
+    var yi = -1;
+    for (var i = 0; i < segs.length; i++) if (/^20\d\d$/.test(segs[i])) { yi = i; break; }
+    if (yi > 0) return last;   /* 나스 WP 하위 폴더 설치: /wordpress/2026/12/17/slug → slug */
+    if (segs.length >= 3 && yi === 0) return segs.slice(-2).join('/');
     return last;
   }
 
@@ -277,6 +287,11 @@
     if (v) return v;
     for (var i = 0; i < SITE_MAP.length; i++) if (SITE_MAP[i][0].test(href)) return SITE_MAP[i][1];
     return '기타';
+  }
+
+  function partnerOf(href) {
+    for (var i = 0; i < PARTNER_MAP.length; i++) if (PARTNER_MAP[i][0].test(href)) return PARTNER_MAP[i][1];
+    return 'other';
   }
 
   function productOf(a) {
@@ -337,7 +352,11 @@
       affiliate_inflow_source: flow.source,
       affiliate_channel: channelOf(art),
       affiliate_post: postOf(art),
-      affiliate_traffic_class: 'reader'
+      affiliate_traffic_class: 'reader',
+      affiliate_partner: partnerOf(href),
+      link_url: href,
+      page_location: (location && location.href) || '',
+      transport_type: 'beacon'
     };
   }
 
